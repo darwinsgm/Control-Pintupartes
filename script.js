@@ -2,17 +2,6 @@ const date = new Date();
 const dateInput = document.querySelector('#date');
 dateInput.value = date.toISOString().slice(0, 10);
 
-document.body.classList.add('intro-open');
-
-document.querySelector('#start-register').addEventListener('click', () => {
-  const welcome = document.querySelector('#welcome-screen');
-  welcome.classList.add('hidden');
-  setTimeout(() => {
-    document.body.classList.remove('intro-open');
-  }, 300);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
 function activateType(button) {
   const card = button.closest('.measurement-card');
   card.querySelector('.type-button.selected').classList.remove('selected');
@@ -65,14 +54,8 @@ document.querySelector('.draft-button').addEventListener('click', () => {
 document.querySelector('#quality-form').addEventListener('submit', event => {
   event.preventDefault();
   const success = document.querySelector('#success-screen');
-  const welcome = document.querySelector('#welcome-screen');
   success.classList.add('visible');
-  document.body.classList.add('intro-open');
   setTimeout(() => {
-    success.classList.remove('visible');
-    document.querySelector('#quality-form').reset();
-    dateInput.value = date.toISOString().slice(0, 10);
-    welcome.classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.location.href = 'index.html';
   }, 1200);
 });
