@@ -24,14 +24,14 @@
           <div class="section-heading"><span class="section-number">01</span><div><h2>Información del producto</h2><p>Identificación de la orden a revisar.</p></div></div>
           <div class="field-grid two-cols">
             <label class="field">Fecha<span class="input-wrap"><svg viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg><input type="date" id="date" /></span></label>
-            <label class="field">OP<span class="input-wrap"><input type="text" placeholder="Ej. 150" inputmode="numeric" /></span></label>
+            <label class="field">OP<span class="input-wrap"><input id="op" type="text" placeholder="Ej. 150" inputmode="numeric" required /></span></label>
           </div>
-          <label class="field">Área de producción<span class="input-wrap select-wrap"><select><option value="">Selecciona el área</option><option>Soldadura</option><option>Doblado</option><option>Conformado</option></select></span></label>
+          <label class="field">Área de producción<span class="input-wrap select-wrap"><select id="area"><option value="">Selecciona el área</option><option>Soldadura</option><option>Doblado</option><option>Conformado</option></select></span></label>
           <div class="field-grid two-cols">
-            <label class="field">Producto<span class="input-wrap"><input type="text" placeholder="Ej. BU803" /></span></label>
-            <label class="field">Proceso<span class="input-wrap select-wrap"><select><option value="">Seleccionar</option><option>Ahusado</option><option>Corte</option><option>Ensamble</option></select></span></label>
+            <label class="field">Producto<span class="input-wrap"><input id="producto" type="text" placeholder="Ej. BU803" /></span></label>
+            <label class="field">Proceso<span class="input-wrap select-wrap"><select id="proceso"><option value="">Seleccionar</option><option>Ahusado</option><option>Corte</option><option>Ensamble</option></select></span></label>
           </div>
-          <label class="field">Operario responsable<span class="input-wrap"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg><input type="text" placeholder="Nombre del operario" /></span></label>
+          <label class="field">Operario responsable<span class="input-wrap"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg><input id="operario" type="text" placeholder="Nombre del operario" /></span></label>
         </section>
         <section class="form-card section-card measurements">
           <div class="section-heading"><span class="section-number">02</span><div><h2>Variables a verificar</h2><p>Ingresa las medidas tomadas durante la inspección.</p></div></div>
@@ -39,13 +39,13 @@
             <article class="measurement-card">
               <div class="measurement-card-top"><span class="cota-title">Cota 1</span><span class="measurement-hint">Selecciona el tipo</span></div>
               <div class="type-options" role="group" aria-label="Tipo de cota 1">
-                <button type="button" class="type-button selected" data-unit="mm"><span>↔</span>Longitud</button><button type="button" class="type-button" data-unit="mm"><span>Ø</span>Diámetro</button><button type="button" class="type-button" data-unit="°"><span>∠</span>Ángulo</button>
+                <button type="button" class="type-button selected" data-type="length" data-unit="mm"><span>↔</span>Longitud</button><button type="button" class="type-button" data-type="diameter" data-unit="mm"><span>Ø</span>Diámetro</button><button type="button" class="type-button" data-type="angle" data-unit="°"><span>∠</span>Ángulo</button>
               </div>
-              <label class="field nominal-field">Cota nominal<span class="input-wrap"><input type="number" placeholder="Ej. 64.6" step="0.01" inputmode="decimal" /><small class="unit">mm</small></span></label>
+              <label class="field nominal-field">Cota nominal<span class="input-wrap"><input type="number" placeholder="Ej. 64.6" step="0.01" inputmode="decimal" required /><small class="unit">mm</small></span></label>
               <div class="results-heading"><span>Resultados</span><small>Registra mínimo 2 mediciones</small></div>
               <div class="results-grid">
-                <label class="field result-field">Resultado 1<span class="input-wrap result-wrap"><input type="number" placeholder="Medido" step="0.01" inputmode="decimal" /><small class="unit">mm</small></span></label>
-                <label class="field result-field">Resultado 2<span class="input-wrap result-wrap"><input type="number" placeholder="Medido" step="0.01" inputmode="decimal" /><small class="unit">mm</small></span></label>
+                <label class="field result-field">Resultado 1<span class="input-wrap result-wrap"><input type="number" placeholder="Medido" step="0.01" inputmode="decimal" required /><small class="unit">mm</small></span></label>
+                <label class="field result-field">Resultado 2<span class="input-wrap result-wrap"><input type="number" placeholder="Medido" step="0.01" inputmode="decimal" required /><small class="unit">mm</small></span></label>
               </div>
               <button class="add-result" type="button"><span>+</span> Agregar resultado</button>
             </article>
@@ -55,16 +55,20 @@
         <section class="form-card section-card">
           <div class="section-heading compact"><span class="section-number">03</span><div><h2>Resultado de inspección</h2><p>Define el estado de este lote.</p></div></div>
           <div class="status-options">
-            <label class="status-option approved"><input type="radio" name="status" checked /><span class="radio-dot"></span><span><strong>Aprobado</strong><small>Cumple las especificaciones</small></span><span class="status-icon">✓</span></label>
-            <label class="status-option rejected"><input type="radio" name="status" /><span class="radio-dot"></span><span><strong>Rechazado</strong><small>Requiere corrección</small></span><span class="status-icon">!</span></label>
+            <label class="status-option approved"><input type="radio" name="status" value="approved" checked /><span class="radio-dot"></span><span><strong>Aprobado</strong><small>Cumple las especificaciones</small></span><span class="status-icon">✓</span></label>
+            <label class="status-option rejected"><input type="radio" name="status" value="rejected" /><span class="radio-dot"></span><span><strong>Rechazado</strong><small>Requiere corrección</small></span><span class="status-icon">!</span></label>
           </div>
-          <label class="field">Observaciones <span class="optional">Opcional</span><textarea rows="3" placeholder="Escribe algún detalle relevante de la inspección..."></textarea></label>
+          <label class="field">Observaciones <span class="optional">Opcional</span><textarea id="observaciones" rows="3" placeholder="Escribe algún detalle relevante de la inspección..."></textarea></label>
         </section>
         <div class="actions"><button class="draft-button" type="button">Guardar borrador</button><button class="primary-button" type="submit">Registrar control <span>→</span></button></div>
       </form>
     </main>
-    <nav class="bottom-nav" aria-label="Navegación principal"><a class="active" href="index.html"><span>⌑</span>Inicio</a><a href="#"><span>▤</span>Registros</a><a href="#"><span>◉</span>Perfil</a></nav>
+    <nav class="bottom-nav bottom-nav-single" aria-label="Navegación principal">
+      <a class="active" href="index.html"><span>⌑</span>Inicio</a>
+    </nav>
     <div class="toast" id="toast">Registro guardado como borrador</div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administración | Pintupartes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-page">
+    <main class="app-shell admin-shell">
+      <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PINTUPARTES</span></a><span class="admin-badge">ADMINISTRATIVO</span></header>
+      <section class="admin-hero"><p>GESTIÓN DE CALIDAD</p><h1>Registros de inspección</h1><span id="admin-user">Administrativo 1</span></section>
+      <section class="admin-content">
+        <div class="filter-card">
+          <label>Buscar por OP o producto<input id="filter-search" type="search" placeholder="Ej. 150 o BU803" /></label>
+          <label>Estado<select id="filter-status"><option value="">Todos</option><option value="approved">Aprobado</option><option value="rejected">Rechazado</option></select></label>
+          <label>Área<select id="filter-area"><option value="">Todas</option><option>Soldadura</option><option>Doblado</option><option>Conformado</option></select></label>
+          <label>Fecha<input id="filter-date" type="date" /></label>
+          <button id="clear-filters" type="button">Limpiar filtros</button>
+        </div>
+        <div class="records-header"><div><h2>Controles registrados</h2><p id="records-count">Cargando registros…</p></div></div>
+        <div class="records-table-wrap"><table><thead><tr><th>Fecha</th><th>OP</th><th>Producto</th><th>Área</th><th>Operario</th><th>Inspector</th><th>Estado</th></tr></thead><tbody id="records-body"></tbody></table><p id="records-empty" class="records-empty" hidden>No hay registros que coincidan con los filtros.</p></div>
+      </section>
+    </main>
+    <nav class="bottom-nav bottom-nav-single"><a class="active" href="index.html"><span>⌑</span>Inicio</a></nav>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

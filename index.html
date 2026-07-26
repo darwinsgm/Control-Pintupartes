@@ -3,38 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Control de calidad | Pintupartes</title>
+    <title>Ingreso | Pintupartes</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="landing-page">
-    <main class="welcome-screen">
+    <main class="welcome-screen login-screen">
       <header class="welcome-topbar">
         <div class="brand"><span class="brand-mark">P</span><span>PINTUPARTES</span></div>
         <span class="quality-pill"><span></span> CALIDAD</span>
       </header>
-      <div class="welcome-content">
-        <div class="welcome-illustration" aria-hidden="true">
-          <div class="check-ring">✓</div>
-          <span class="spark spark-one">✦</span><span class="spark spark-two">•</span>
-        </div>
-        <p class="eyebrow">MÓDULO DE INSPECCIÓN</p>
-        <h1>Hola, inspector.</h1>
-        <p class="welcome-copy">Registra las verificaciones de producción de manera rápida y ordenada.</p>
-        <div class="welcome-user">
-          <span class="user-avatar">NA</span>
-          <span class="user-details"><small>USUARIO</small><strong>Nombre Apellido</strong><em>Inspector de Calidad</em></span>
-        </div>
-        <a class="welcome-action" href="registro.html">
-          <span class="welcome-action-icon">✓</span>
-          <span class="welcome-action-text"><strong>Registrar control</strong><small>Iniciar una nueva inspección</small></span>
-          <span class="welcome-arrow">→</span>
-        </a>
-        <p class="welcome-note">Cota nominal, resultados y estado de inspección en un solo registro.</p>
-      </div>
+
+      <section class="login-content">
+        <div class="welcome-illustration login-illustration" aria-hidden="true"><div class="check-ring">✓</div></div>
+        <p class="eyebrow">CONTROL DE PRODUCTO</p>
+        <h1>Bienvenido</h1>
+        <p class="welcome-copy">Selecciona tu perfil para ingresar al sistema.</p>
+
+        <form id="login-form" class="login-form">
+          <div class="role-options" aria-label="Selecciona un perfil">
+            <button class="role-option selected" type="button" data-role="inspector">
+              <span class="role-icon">✓</span><span><strong>Inspector</strong><small>Registrar controles</small></span>
+            </button>
+            <button class="role-option" type="button" data-role="administrativo">
+              <span class="role-icon">▤</span><span><strong>Administrativo</strong><small>Consultar registros</small></span>
+            </button>
+          </div>
+          <label class="login-label" for="usuario">Usuario
+            <select id="usuario"><option value="Inspector 1">Inspector 1</option></select>
+          </label>
+          <button class="login-button" type="submit">Ingresar <span>→</span></button>
+        </form>
+      </section>
+
       <footer class="welcome-footer"><span>Control de calidad</span><span>Pintupartes</span></footer>
     </main>
+    <script src="auth.js"></script>
   </body>
 </html>
